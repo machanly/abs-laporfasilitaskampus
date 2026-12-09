@@ -4,9 +4,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
-## [1.0.0] - YYYY-MM-DD
+## [1.0.0] - 2026-12-09
 
-Rilis pertama (isi tanggal rilis saat membuat tag `v1.0.0`).
+Rilis pertama.
 
 ### Added
 - Tiga service: `facility-service`, `ticket-service`, dan `notification-service`, masing-masing dengan basis data SQLite sendiri.
