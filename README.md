@@ -6,10 +6,10 @@ Aplikasi pelaporan kerusakan fasilitas kampus berbasis tiga service kecil yang s
 
 | Nama | NIM | Peran |
 |---|---|---|
-| Rehan | (isi) | Koordinator, arsitek, dan dokumentasi |
-| Marco | (isi) | Backend dan integrasi |
-| Arong | (isi) | Keamanan |
-| Ello | (isi) | DevOps, observabilitas, dan QA |
+| Rehan Ibrahim | 240211060078 | Koordinator, arsitek, dan dokumentasi |
+| Marco Roring| 240211060072 | Backend dan integrasi |
+| Miracle Sundah| 240211060074 | Keamanan |
+| Marchello Lengkong | 240211060045 | DevOps, observabilitas, dan QA |
 
 ## Gambaran sistem
 
