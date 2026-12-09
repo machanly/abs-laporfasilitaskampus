@@ -1,0 +1,31 @@
+# Bukti log ber-correlation ID (disaring dari `docker compose logs ticket-service facility-service`)
+# Baris pika/uvicorn dibuang; sisanya apa adanya dari sistem yang berjalan, diurutkan menurut waktu.
+
+## correlation_id = demo-001
+## Satu permintaan POST /tickets: ticket-service -> facility-service dengan correlation_id yang sama
+facility-service-1 | {"timestamp": "2026-12-09T13:07:16.688844+00:00", "level": "INFO", "service": "facility-service", "logger": "access", "message": "request selesai", "correlation_id": "demo-001", "trace_id": "ae9c80eadfec02eb8e33b6147849906e", "method": "GET", "path": "/facilities/1", "status": 200, "duration_ms": 10.5}
+ticket-service-1   | {"timestamp": "2026-12-09T13:07:16.694714+00:00", "level": "INFO", "service": "ticket-service", "logger": "httpx", "message": "HTTP Request: GET http://facility-service:8000/facilities/1 \"HTTP/1.1 200 OK\"", "correlation_id": "demo-001", "trace_id": "ae9c80eadfec02eb8e33b6147849906e"}
+ticket-service-1   | {"timestamp": "2026-12-09T13:07:16.705579+00:00", "level": "INFO", "service": "ticket-service", "logger": "access", "message": "request selesai", "correlation_id": "demo-001", "trace_id": "ae9c80eadfec02eb8e33b6147849906e", "method": "POST", "path": "/tickets", "status": 201, "duration_ms": 96.0}
+
+## correlation_id = adce3d24-77b4-4752-a3a7-17ef0eeed171
+## Admin menyelesaikan tiket -> event ticket.resolved diterbitkan
+ticket-service-1   | {"timestamp": "2026-12-09T12:33:07.606929+00:00", "level": "INFO", "service": "ticket-service", "logger": "ticket-service", "message": "event ticket.resolved diterbitkan untuk tiket 1", "correlation_id": "adce3d24-77b4-4752-a3a7-17ef0eeed171", "trace_id": "d85de76843e01e038479e83fd5c907d8"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:33:07.607576+00:00", "level": "INFO", "service": "ticket-service", "logger": "access", "message": "request selesai", "correlation_id": "adce3d24-77b4-4752-a3a7-17ef0eeed171", "trace_id": "d85de76843e01e038479e83fd5c907d8", "method": "PATCH", "path": "/tickets/1/status", "status": 200, "duration_ms": 59.3}
+
+## correlation_id = 275931ed-4607-4bbd-ab95-053ca82dc61e
+## facility-service mati -> retry 3x, breaker closed->open, FALLBACK (tiket tetap 201)
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:00.198766+00:00", "level": "WARNING", "service": "ticket-service", "logger": "ticket-service", "message": "facility-service gagal (percobaan 1/3): [Errno -2] Name or service not known", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:01.549992+00:00", "level": "WARNING", "service": "ticket-service", "logger": "ticket-service", "message": "facility-service gagal (percobaan 2/3): [Errno -2] Name or service not known", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:03.114728+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: closed -> open", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:03.114884+00:00", "level": "WARNING", "service": "ticket-service", "logger": "ticket-service", "message": "facility-service gagal (percobaan 3/3): [Errno -2] Name or service not known", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:03.115077+00:00", "level": "WARNING", "service": "ticket-service", "logger": "ticket-service", "message": "FALLBACK: tiket untuk fasilitas 1 dibuat tanpa verifikasi", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:03.127948+00:00", "level": "INFO", "service": "ticket-service", "logger": "access", "message": "request selesai", "correlation_id": "275931ed-4607-4bbd-ab95-053ca82dc61e", "trace_id": "c5582f580fd480157225560eb462bf3c", "method": "POST", "path": "/tickets", "status": 201, "duration_ms": 4347.2}
+
+## Pemulihan setelah facility-service dinyalakan kembali (log latar belakang, tanpa correlation_id)
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:34.724456+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: open -> half_open"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:36.051975+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: half_open -> open"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:51.254713+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: open -> half_open"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:47:52.561005+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: half_open -> open"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:48:07.762719+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: open -> half_open"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:48:07.798332+00:00", "level": "WARNING", "service": "ticket-service", "logger": "circuit-breaker", "message": "circuit breaker facility-service: half_open -> closed"}
+ticket-service-1   | {"timestamp": "2026-12-09T12:48:07.822978+00:00", "level": "INFO", "service": "ticket-service", "logger": "ticket-service", "message": "2 tiket berhasil diverifikasi ulang"}
