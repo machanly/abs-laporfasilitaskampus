@@ -4,9 +4,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
-## [1.0.0] - YYYY-MM-DD
+### Added
+- Pengujian kinerja k6 di folder `k6/`: `smoke.js` (alur fungsional), `load.js` (beban stabil 26 VU), dan `stress.js` (naik bertahap sampai 100 VU), beserta README cara menjalankan.
+- Karakteristik keenam, *Efisiensi kinerja*, pada `docs/evaluasi.md` dengan hasil smoke, beban, dan tekanan.
+- Screenshot bukti uji k6 di `docs/bukti/`.
 
-Rilis pertama (isi tanggal rilis saat membuat tag `v1.0.0`).
+## [1.0.0] - 2026-12-09
+
+Rilis pertama.
 
 ### Added
 - Tiga service: `facility-service`, `ticket-service`, dan `notification-service`, masing-masing dengan basis data SQLite sendiri.
