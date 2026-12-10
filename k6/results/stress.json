@@ -1,0 +1,188 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "min": 0,
+            "med": 1.59755,
+            "max": 598.9637,
+            "p(90)": 9.201380000000006,
+            "p(95)": 20.002534999999977,
+            "avg": 6.98268376214981
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "http_req_connecting": {
+            "avg": 0.21633216123499163,
+            "min": 0,
+            "med": 0,
+            "max": 8.1212,
+            "p(90)": 0.9359100000000004,
+            "p(95)": 1.0814199999999996
+        },
+        "http_req_duration": {
+            "max": 33356.4835,
+            "p(90)": 16285.744640000003,
+            "p(95)": 19602.509734999992,
+            "avg": 4066.7967186392243,
+            "min": 0.5322,
+            "med": 35.06155,
+            "thresholds": {
+                "p(95)<3000": true
+            }
+        },
+        "vus": {
+            "value": 3,
+            "min": 1,
+            "max": 100
+        },
+        "http_reqs": {
+            "count": 3498,
+            "rate": 11.651498251270995
+        },
+        "data_sent": {
+            "count": 951904,
+            "rate": 3170.699768833009
+        },
+        "data_received": {
+            "count": 96542093,
+            "rate": 321572.33498100104
+        },
+        "http_req_duration{endpoint:create_ticket}": {
+            "avg": 5107.924089481484,
+            "min": 12.8923,
+            "med": 68.6268,
+            "max": 33356.4835,
+            "p(90)": 19317.183840000005,
+            "p(95)": 22435.412969999998,
+            "thresholds": {
+                "p(95)<5000": true
+            }
+        },
+        "iterations": {
+            "count": 3496,
+            "rate": 11.644836445524128
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "tickets_created": {
+            "count": 482,
+            "rate": 1.6054951849950312
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 22.3338,
+            "max": 33356.4835,
+            "p(90)": 14200.377690000007,
+            "p(95)": 17851.926224999985,
+            "avg": 2961.4183192033674,
+            "min": 0.5322
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 4.6484,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.013516180674671243,
+            "min": 0
+        },
+        "checks": {
+            "passes": 3088,
+            "fails": 410,
+            "value": 0.8827901658090337
+        },
+        "http_req_blocked": {
+            "max": 24.7827,
+            "p(90)": 0.9709,
+            "p(95)": 1.10863,
+            "avg": 0.24070989136649554,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_waiting": {
+            "p(95)": 19535.460759999998,
+            "avg": 4059.8005186964015,
+            "min": 0.3712,
+            "med": 32.3417,
+            "max": 33355.5907,
+            "p(90)": 16281.347630000004
+        },
+        "http_req_failed": {
+            "passes": 410,
+            "fails": 3088,
+            "thresholds": {
+                "rate<0.20": false
+            },
+            "value": 0.11720983419096627
+        },
+        "iteration_duration": {
+            "p(90)": 17014.9664,
+            "p(95)": 20420.18345,
+            "avg": 4823.340815188788,
+            "min": 506.9718,
+            "med": 922.4175,
+            "max": 34032.655
+        }
+    },
+    "setup_data": {
+        "userToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtYWhhc2lzd2EiLCJyb2xlIjoidXNlciIsImlhdCI6MTc5NjgzNTQzMSwiZXhwIjoxNzk2ODM5MDMxfQ.2U1QIEwAaQJfjO2BqwPAZppx1IOd2ncmv6K3am6CDKk"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "login 200": {
+                        "name": "login 200",
+                        "path": "::setup::login 200",
+                        "id": "647055af8ffe21e58084ae4b140cdda0",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "login mengembalikan access_token": {
+                        "name": "login mengembalikan access_token",
+                        "path": "::setup::login mengembalikan access_token",
+                        "id": "ca4e0471e7904e7e2e3adfd8ebe26b75",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                }
+            }
+        },
+        "checks": {
+            "GET /tickets 200": {
+                "name": "GET /tickets 200",
+                "path": "::GET /tickets 200",
+                "id": "11b5958107def6220a830964752c76a0",
+                "passes": 1868,
+                "fails": 217
+            },
+            "GET /facilities 200": {
+                "name": "GET /facilities 200",
+                "path": "::GET /facilities 200",
+                "id": "af5d05fcc4bb52a2848928f166961185",
+                "passes": 736,
+                "fails": 0
+            },
+            "POST /tickets 201": {
+                "passes": 482,
+                "fails": 193,
+                "name": "POST /tickets 201",
+                "path": "::POST /tickets 201",
+                "id": "c83b2c621cce98ed8268208c839a2f28"
+            }
+        }
+    }
+}

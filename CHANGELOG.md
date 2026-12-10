@@ -4,6 +4,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+### Added
+- Pengujian kinerja k6 di folder `k6/`: `smoke.js` (alur fungsional), `load.js` (beban stabil 26 VU), dan `stress.js` (naik bertahap sampai 100 VU), beserta README cara menjalankan.
+- Karakteristik keenam, *Efisiensi kinerja*, pada `docs/evaluasi.md` dengan hasil smoke, beban, dan tekanan.
+- Screenshot bukti uji k6 di `docs/bukti/`.
+
 ## [1.0.0] - 2026-12-09
 
 Rilis pertama.
